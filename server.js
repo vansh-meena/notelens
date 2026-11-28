@@ -246,6 +246,9 @@ app.delete('/api/notes/:id', authMiddleware, wrap(async (req, res) => {
   res.status(204).end();
 }));
 
+const path = require('path');
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+
 // unknown /api routes
 app.use('/api', (req, res) => {
   apiError(res, 404, 'API route not found.');
